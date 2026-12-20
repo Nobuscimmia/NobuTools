@@ -1,4 +1,5 @@
 import os
+import sys
 import shutil
 from pathlib import Path
 import tkinter as tk
@@ -74,6 +75,8 @@ finestra = tk.Tk()
 finestra.title("NobuSTRM Extractor 4.0")
 finestra.geometry("720x500")
 finestra.resizable(False, False)
+if getattr(sys, "frozen", False):
+    finestra.iconbitmap(sys.executable)
 
 tk.Label(finestra, text="NobuSTRM Extractor 4.0", font=("Helvetica", 18, "bold")).pack(pady=20)
 

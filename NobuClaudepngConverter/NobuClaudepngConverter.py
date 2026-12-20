@@ -427,11 +427,11 @@ class App(tk.Tk):
 
     def _install_deps(self):
         if not messagebox.askyesno("Installa dipendenze",
-            "Installa in _nbcdeps/:\n  svglib, reportlab, html2image, playwright + Chromium\nProcedere?"):
+            "Installa in _nbcdeps/:\n  svglib, reportlab, rlPyCairo, html2image, playwright + Chromium\nProcedere?"):
             return
         def run():
             self._log("Installazione in corso...", "dim")
-            for pkg in ["svglib","reportlab","html2image","playwright"]:
+            for pkg in ["svglib","reportlab","rlPyCairo","html2image","playwright"]:
                 self._log(f"  pip install {pkg}...", "dim")
                 r = subprocess.run(
                     [sys.executable,"-m","pip","install","--target",str(DEPS_DIR),pkg],

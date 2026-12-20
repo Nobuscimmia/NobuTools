@@ -24,7 +24,7 @@ if errorlevel 1 ( echo [ERRORE] PyInstaller & pause & exit /b 1 )
 echo [OK] PyInstaller
 
 echo [2/5] Installazione svglib + reportlab...
-python -m pip install svglib reportlab --quiet
+python -m pip install svglib reportlab rlPyCairo --quiet
 if errorlevel 1 ( echo [ERRORE] svglib/reportlab & pause & exit /b 1 )
 echo [OK] svglib + reportlab
 
@@ -53,6 +53,8 @@ python -m PyInstaller ^
     --collect-all svglib ^
     --collect-all reportlab ^
     --collect-all html2image ^
+    --collect-all rlPyCairo ^
+    --hidden-import "cairo" ^
     --hidden-import "svglib.svglib" ^
     --hidden-import "reportlab.graphics.renderPM" ^
     --hidden-import "reportlab.rl_config" ^

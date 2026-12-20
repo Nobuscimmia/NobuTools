@@ -1,6 +1,6 @@
 import os
 import zipfile
-from tkinter import filedialog, Tk
+from tkinter import filedialog, messagebox, Tk
 
 def estrai_zip():
     # Finestra per scegliere la cartella
@@ -19,8 +19,11 @@ def estrai_zip():
     
     if not file_zip:
         print("⚠️ Nessun file .zip trovato nella cartella.")
+        messagebox.showinfo("Nobuzipextractor", "Nessun file .zip trovato nella cartella.")
         return
     
+    estratti = 0
+    errori = []
     for zip_file in file_zip:
         percorso_zip = os.path.join(cartella, zip_file)
         nome_cartella = os.path.splitext(zip_file)[0]          # nome senza .zip
@@ -36,11 +39,18 @@ def estrai_zip():
                 zip_ref.extractall(percorso_estrazione)
             # Elimina il file zip solo se l'estrazione è andata a buon fine
             os.remove(percorso_zip)
+            estratti += 1
             print(f"   ✅ Estratto e eliminato: {zip_file}\n")
         except Exception as e:
+            errori.append(f"{zip_file}: {e}")
             print(f"   ❌ Errore con {zip_file}: {e}\n")
     
-    print("🎉 Processo completato! Tutti i file ZIP sono stati estratti e rimossi.")
+    riepilogo = f"ZIP estratti e cancellati: {estratti}"
+    if errori:
+        riepilogo += "\n\nNon estratti (lo ZIP è ancora al suo posto):\n" + "\n".join(errori)
+    print(riepilogo)
+    messagebox.showinfo("Nobuzipextractor", riepilogo)
+    root.destroy()
 
 if __name__ == "__main__":
     estrai_zip()

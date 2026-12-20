@@ -13,9 +13,8 @@ def natural_sort_key(s):
 
 
 def parse_pattern(pattern: str):
-    base, _, _ = pattern.rpartition('.')
-    if not base:
-        base = pattern
+    # toglie solo una vera estensione (.mkv, .mp4, .jpg), non i punti del titolo ("Mr. Robot s01ep01")
+    base = re.sub(r'(?<=.)\.(?:[a-z]{2,4}|mp[34]|m4[av]|7z)$', '', pattern, flags=re.I)
     matches = list(re.finditer(r'\d+', base))
     if not matches:
         raise ValueError("Il pattern deve contenere almeno un numero (es. 'Alf s01ep01').")
@@ -161,7 +160,9 @@ class App(tk.Tk):
         else:
             base = os.path.dirname(os.path.abspath(__file__))
         ico = os.path.join(base, "NobuSequenzialRename.ico")
-        return ico if os.path.exists(ico) else None
+        if os.path.exists(ico):
+            return ico
+        return sys.executable if getattr(sys, 'frozen', False) else None
 
     def _show_help(self, event=None):
         msg = (
@@ -216,12 +217,10 @@ class App(tk.Tk):
             self.tree.insert("", "end", values=(old, new), tags=(tag,))
         self.tree.tag_configure("same", foreground="gray")
         self._pending = renames
+        self._pending_args = (folder, pattern, self._selected_extensions())
         self.rename_btn.config(state="normal")
 
     def _rename(self):
-        folder = self.folder_var.get().strip()
-        pattern = self.pattern_var.get().strip()
-        exts = self._selected_extensions()
         if not self._pending:
             messagebox.showwarning("Nessuna anteprima", "Esegui prima l'anteprima.")
             return
@@ -230,7 +229,7 @@ class App(tk.Tk):
                                     "Questa operazione non è annullabile."):
             return
         try:
-            rename_files(folder, pattern, exts, preview=False)
+            rename_files(*self._pending_args, preview=False)  # esattamente ciò che mostra l'anteprima
             messagebox.showinfo("Fatto!", f"{len(self._pending)} file rinominati con successo.")
             self._pending = []
             self.rename_btn.config(state="disabled")

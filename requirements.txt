@@ -1,0 +1,6 @@
+# only NobuClaudepngConverter needs these; the other tools use plain Python
+svglib
+reportlab
+rlPyCairo
+html2image
+Pillow

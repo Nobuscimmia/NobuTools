@@ -1,4 +1,5 @@
 import os
+import sys
 import shutil
 from pathlib import Path
 import tkinter as tk
@@ -30,9 +31,9 @@ def estrai_file_con_gui():
     status_label.config(text="Analisi in corso...")
 
     # Camminiamo tra tutte le cartelle
-    for root, dirs, files in os.walk(cartella_principale, topdown=False):
+    for cartella, dirs, files in os.walk(cartella_principale, topdown=False):
         for file in files:
-            percorso_file = Path(root) / file
+            percorso_file = Path(cartella) / file
 
             # Saltiamo i file che sono già dentro "File_estratti"
             if percorso_file.parent == cartella_destinazione:
@@ -62,10 +63,10 @@ def estrai_file_con_gui():
             root.update_idletasks()
 
     # Rimuove le cartelle vuote (opzionale)
-    for root, dirs, files in os.walk(cartella_principale, topdown=False):
-        if not os.listdir(root) and Path(root) != cartella_principale and Path(root) != cartella_destinazione:
+    for cartella, dirs, files in os.walk(cartella_principale, topdown=False):
+        if not os.listdir(cartella) and Path(cartella) != cartella_principale and Path(cartella) != cartella_destinazione:
             try:
-                os.rmdir(root)
+                os.rmdir(cartella)
             except:
                 pass
 
@@ -87,6 +88,8 @@ root = tk.Tk()
 root.title("Estrattore di File - by Nobu")
 root.geometry("600x400")
 root.resizable(False, False)
+if getattr(sys, "frozen", False):
+    root.iconbitmap(sys.executable)
 
 # Titolo
 tk.Label(root, text="Estrattore di File", font=("Helvetica", 18, "bold")).pack(pady=20)

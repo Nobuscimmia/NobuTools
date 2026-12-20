@@ -1,5 +1,5 @@
 from PIL import Image, ImageDraw, ImageFont
-import math
+import os
 
 def make_icon(size):
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
@@ -59,7 +59,7 @@ def make_icon(size):
 sizes = [16, 24, 32, 48, 64, 128, 256]
 frames = [make_icon(s) for s in sizes]
 frames[0].save(
-    "/home/claude/NobuSequenzialRename.ico",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "NobuSequenzialRename.ico"),
     format="ICO",
     sizes=[(s, s) for s in sizes],
     append_images=frames[1:]
